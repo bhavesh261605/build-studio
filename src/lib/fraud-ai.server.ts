@@ -81,7 +81,11 @@ export async function analyzeFraudEvidence(input: FraudReviewInput): Promise<Fra
     "REPORT — written account supplied by the reporter:",
     input.description,
   ].join("\n");
-  const content = [{ type: "input_text" as const, text: report }];
+  const content: Array<
+    | { type: "input_text"; text: string }
+    | { type: "input_file"; filename: string; file_data: string }
+    | { type: "input_image"; detail: "high"; image_url: string }
+  > = [{ type: "input_text", text: report }];
   for (const item of input.evidence) {
     const { source_key, file_name, mime } = item.snapshot;
     content.push({ type: "input_text" as const, text: `${source_key} — ${file_name}\nReporter's evidence note: ${item.note || "None supplied."}` });
