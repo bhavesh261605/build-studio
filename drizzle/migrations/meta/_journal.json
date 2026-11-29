@@ -15,6 +15,13 @@
       "when": 1795940495341,
       "tag": "0001_restrict_company_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795943746417,
+      "tag": "0002_add_moderator_ai_case_reviews",
+      "breakpoints": true
     }
   ]
 }

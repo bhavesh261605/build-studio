@@ -439,6 +439,44 @@ export type Database = {
           },
         ]
       }
+      fraud_ai_reviews: {
+        Row: {
+          created_at: string
+          evidence_snapshot: Json
+          id: string
+          model: string
+          moderator_id: string
+          report_id: string
+          result: Json
+        }
+        Insert: {
+          created_at?: string
+          evidence_snapshot: Json
+          id?: string
+          model: string
+          moderator_id: string
+          report_id: string
+          result: Json
+        }
+        Update: {
+          created_at?: string
+          evidence_snapshot?: Json
+          id?: string
+          model?: string
+          moderator_id?: string
+          report_id?: string
+          result?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fraud_ai_reviews_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "fraud_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fraud_appeals: {
         Row: {
           appellant_id: string
@@ -1018,6 +1056,15 @@ export type Database = {
       set_company_suspension: {
         Args: { _company_id: string; _note: string; _suspend: boolean }
         Returns: undefined
+      }
+      store_fraud_ai_review: {
+        Args: {
+          _evidence_snapshot: Json
+          _model: string
+          _report_id: string
+          _result: Json
+        }
+        Returns: string
       }
       submit_appeal: {
         Args: { _reason: string; _registry_id: string }
