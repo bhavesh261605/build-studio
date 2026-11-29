@@ -8,6 +8,13 @@
       "when": 1795939534429,
       "tag": "0000_offertrust_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795940495341,
+      "tag": "0001_restrict_company_reads",
+      "breakpoints": true
     }
   ]
 }
