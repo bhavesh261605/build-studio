@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function PageHeader({ title, description, crumbs = [], actions }: {
-  title: string; description?: string; crumbs?: { label: string; to?: string }[]; actions?: ReactNode;
+  title: string; description?: string | undefined; crumbs?: { label: string; to?: string }[]; actions?: ReactNode;
 }) {
   return (
     <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -28,7 +28,7 @@ export function PageHeader({ title, description, crumbs = [], actions }: {
   );
 }
 
-export function Panel({ title, description, children, actions }: { title?: string; description?: string; children: ReactNode; actions?: ReactNode }) {
+export function Panel({ title, description, children, actions }: { title?: string | undefined; description?: string | undefined; children: ReactNode; actions?: ReactNode }) {
   return (
     <section className="rounded-lg border bg-card shadow-(--shadow-card)">
       {(title || actions) && (
@@ -45,7 +45,7 @@ export function Panel({ title, description, children, actions }: { title?: strin
   );
 }
 
-export function Stat({ label, value, hint }: { label: string; value: number | string | undefined; hint?: string }) {
+export function Stat({ label, value, hint }: { label: string; value: number | string | undefined; hint?: string | undefined }) {
   return (
     <div className="rounded-lg border bg-card p-4 shadow-(--shadow-card)">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>

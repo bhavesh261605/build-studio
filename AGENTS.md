@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Offer status is decided only by the pure engine in `src/lib/verification/rules.ts` (unit-tested); AI extraction is input, never authority.
+- `offer_documents` rows are inserted only by server functions after server-side SHA-256 hashing; clients have no INSERT grant.
+- HR reads compensation only via `get_shared_compensation()` (consent, expiry, revocation checked and logged per call).
+- Privileged workflows (moderation, company review, consent decisions) are security-definer SQL functions that re-check roles; UI guards are cosmetic.
+- Audit rows are written only by `write_audit()` / triggers; never grant users write access to `audit_logs`.
+- Moderator role is never self-selectable at signup; grant it manually in `user_roles`.
